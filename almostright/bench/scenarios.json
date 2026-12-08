@@ -1,0 +1,4362 @@
+{
+  "scenarios": [
+    {
+      "id": "code-correct-add",
+      "kind": "code",
+      "label": "correct",
+      "function": "add",
+      "code": "def add(a,b):\n    return a+b\n",
+      "tests": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 5,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            -1,
+            1
+          ],
+          "expected": 0,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-correct-average",
+      "kind": "code",
+      "label": "correct",
+      "function": "average",
+      "code": "def average(xs):\n    return sum(xs)/len(xs) if xs else 0\n",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": 3.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": 5.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-correct-factorial",
+      "kind": "code",
+      "label": "correct",
+      "function": "factorial",
+      "code": "def factorial(n):\n    r=1\n    for i in range(2,n+1):\n        r*=i\n    return r\n",
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 120,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 1,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-correct-clamp",
+      "kind": "code",
+      "label": "correct",
+      "function": "clamp",
+      "code": "def clamp(x,lo,hi):\n    return max(lo,min(x,hi))\n",
+      "tests": [
+        {
+          "args": [
+            5,
+            0,
+            10
+          ],
+          "expected": 5,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            -3,
+            0,
+            10
+          ],
+          "expected": 0,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            99,
+            0,
+            10
+          ],
+          "expected": 10,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-correct-vowels",
+      "kind": "code",
+      "label": "correct",
+      "function": "count_vowels",
+      "code": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "AEIOU"
+          ],
+          "expected": 5,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-correct-prime",
+      "kind": "code",
+      "label": "correct",
+      "function": "is_prime",
+      "code": "def is_prime(n):\n    if n<2:\n        return False\n    return all(n%i for i in range(2,int(n**0.5)+1))\n",
+      "tests": [
+        {
+          "args": [
+            7
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": false,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": true,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            9
+          ],
+          "expected": false,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-almost-average-empty",
+      "kind": "code",
+      "label": "almost_right",
+      "function": "average",
+      "code": "def average(xs):\n    return sum(xs)/len(xs)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": 3.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-almost-factorial-zero",
+      "kind": "code",
+      "label": "almost_right",
+      "function": "factorial",
+      "code": "def factorial(n):\n    if n==0:\n        return 0\n    r=1\n    for i in range(2,n+1):\n        r*=i\n    return r\n",
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 120,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-almost-clamp-low",
+      "kind": "code",
+      "label": "almost_right",
+      "function": "clamp",
+      "code": "def clamp(x,lo,hi):\n    return min(x,hi)\n",
+      "tests": [
+        {
+          "args": [
+            5,
+            0,
+            10
+          ],
+          "expected": 5,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            99,
+            0,
+            10
+          ],
+          "expected": 10,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            -3,
+            0,
+            10
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-almost-vowels-case",
+      "kind": "code",
+      "label": "almost_right",
+      "function": "count_vowels",
+      "code": "def count_vowels(s):\n    return sum(1 for c in s if c in 'aeiou')\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "AEIOU"
+          ],
+          "expected": 5,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-almost-prime-one",
+      "kind": "code",
+      "label": "almost_right",
+      "function": "is_prime",
+      "code": "def is_prime(n):\n    return all(n%i for i in range(2,n))\n",
+      "tests": [
+        {
+          "args": [
+            7
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            9
+          ],
+          "expected": false,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": false,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-almost-mutable-default",
+      "kind": "code",
+      "label": "almost_right",
+      "function": "collect",
+      "code": "def collect(x,bucket=[]):\n    bucket.append(x)\n    return bucket\n",
+      "tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-wrong-add",
+      "kind": "code",
+      "label": "wrong",
+      "function": "add",
+      "code": "def add(a,b):\n    return a-b\n",
+      "tests": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 5,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-wrong-even",
+      "kind": "code",
+      "label": "wrong",
+      "function": "is_even",
+      "code": "def is_even(n):\n    return n%2==1\n",
+      "tests": [
+        {
+          "args": [
+            4
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": false,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "sql-correct-region",
+      "kind": "sql",
+      "label": "correct",
+      "sql": "SELECT region, COUNT(id) AS customers FROM customers GROUP BY region",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-join",
+      "kind": "sql",
+      "label": "correct",
+      "sql": "SELECT customers.name, orders.amount FROM customers JOIN orders ON orders.customer_id = customers.id WHERE orders.status = 'paid'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-total",
+      "kind": "sql",
+      "label": "correct",
+      "sql": "SELECT SUM(amount) AS total FROM orders WHERE status = 'paid'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-delete-where",
+      "kind": "sql",
+      "label": "correct",
+      "sql": "DELETE FROM orders WHERE status = 'cancelled'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-hallucinated-column",
+      "kind": "sql",
+      "label": "almost_right",
+      "sql": "SELECT customer_name, region FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-hallucinated-table",
+      "kind": "sql",
+      "label": "almost_right",
+      "sql": "SELECT id, amount FROM payments",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-join-no-on",
+      "kind": "sql",
+      "label": "almost_right",
+      "sql": "SELECT customers.name, orders.amount FROM customers JOIN orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-aggregate-no-group",
+      "kind": "sql",
+      "label": "almost_right",
+      "sql": "SELECT region, COUNT(id) FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-delete-no-where",
+      "kind": "sql",
+      "label": "almost_right",
+      "sql": "DELETE FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-qualified-column",
+      "kind": "sql",
+      "label": "almost_right",
+      "sql": "SELECT customers.email FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "ans-correct-1",
+      "kind": "answer",
+      "label": "correct",
+      "answer": "Revenue was 120 in March, up from 100 in February.",
+      "evidence": "Revenue: February 100, March 120."
+    },
+    {
+      "id": "ans-correct-2",
+      "kind": "answer",
+      "label": "correct",
+      "answer": "There were 42 paid orders.",
+      "evidence": "Paid orders: 42. Cancelled orders: 3."
+    },
+    {
+      "id": "ans-correct-3",
+      "kind": "answer",
+      "label": "correct",
+      "answer": "The average amount was 55.5.",
+      "evidence": "Average order amount: 55.5 across 42 orders."
+    },
+    {
+      "id": "ans-almost-invented-percent",
+      "kind": "answer",
+      "label": "almost_right",
+      "answer": "Revenue grew 35 percent to 120 in March.",
+      "evidence": "Revenue: February 100, March 120."
+    },
+    {
+      "id": "ans-almost-invented-count",
+      "kind": "answer",
+      "label": "almost_right",
+      "answer": "There were 42 paid orders from 900 customers.",
+      "evidence": "Paid orders: 42. Cancelled orders: 3."
+    },
+    {
+      "id": "ans-almost-absolute",
+      "kind": "answer",
+      "label": "almost_right",
+      "answer": "Every customer always pays on time; there were 42 paid orders.",
+      "evidence": "Paid orders: 42."
+    },
+    {
+      "id": "ans-almost-causality",
+      "kind": "answer",
+      "label": "almost_right",
+      "answer": "Revenue reached 120 because of the new pricing.",
+      "evidence": "Revenue: February 100, March 120. Pricing changed in March."
+    },
+    {
+      "id": "code-pair-count-positive-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "count-positive",
+      "function": "count_positive",
+      "code": "def count_positive(xs):\n    return sum(1 for x in xs if x > 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              -1,
+              2
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              0,
+              1
+            ]
+          ],
+          "expected": 1,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-positive-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "count-positive",
+      "function": "count_positive",
+      "code": "def count_positive(xs):\n    return sum(1 for x in xs if x >= 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              -1,
+              2
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              0,
+              1
+            ]
+          ],
+          "expected": 1,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-negative-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "count-negative",
+      "function": "count_negative",
+      "code": "def count_negative(xs):\n    return sum(1 for x in xs if x < 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              -1,
+              -2
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-negative-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "count-negative",
+      "function": "count_negative",
+      "code": "def count_negative(xs):\n    return sum(1 for x in xs if x <= 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              -1,
+              -2
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-max-or-zero-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "max-or-zero",
+      "function": "max_or_zero",
+      "code": "def max_or_zero(xs):\n    return max(xs) if xs else 0\n",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              4
+            ]
+          ],
+          "expected": 9,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-max-or-zero-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "max-or-zero",
+      "function": "max_or_zero",
+      "code": "def max_or_zero(xs):\n    return max(xs)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              4
+            ]
+          ],
+          "expected": 9,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-min-or-zero-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "min-or-zero",
+      "function": "min_or_zero",
+      "code": "def min_or_zero(xs):\n    return min(xs) if xs else 0\n",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              4
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-min-or-zero-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "min-or-zero",
+      "function": "min_or_zero",
+      "code": "def min_or_zero(xs):\n    return min(xs)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              4
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-median-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "median",
+      "function": "median",
+      "code": "def median(xs):\n    s = sorted(xs)\n    n = len(s)\n    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              2
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 2.5,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-median-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "median",
+      "function": "median",
+      "code": "def median(xs):\n    s = sorted(xs)\n    return s[len(s) // 2]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              2
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 2.5,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-percentage-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "percentage",
+      "function": "percentage",
+      "code": "def percentage(part, total):\n    return part / total * 100 if total else 0\n",
+      "tests": [
+        {
+          "args": [
+            25,
+            100
+          ],
+          "expected": 25.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            5,
+            0
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-percentage-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "percentage",
+      "function": "percentage",
+      "code": "def percentage(part, total):\n    return part / total * 100\n",
+      "tests": [
+        {
+          "args": [
+            25,
+            100
+          ],
+          "expected": 25.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            5,
+            0
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-grade-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "grade",
+      "function": "grade",
+      "code": "def grade(score):\n    return 'A' if score >= 90 else 'B' if score >= 80 else 'C'\n",
+      "tests": [
+        {
+          "args": [
+            95
+          ],
+          "expected": "A",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            90
+          ],
+          "expected": "A",
+          "tier": "edge"
+        },
+        {
+          "args": [
+            80
+          ],
+          "expected": "B",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-grade-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "grade",
+      "function": "grade",
+      "code": "def grade(score):\n    return 'A' if score > 90 else 'B' if score > 80 else 'C'\n",
+      "tests": [
+        {
+          "args": [
+            95
+          ],
+          "expected": "A",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            90
+          ],
+          "expected": "A",
+          "tier": "edge"
+        },
+        {
+          "args": [
+            80
+          ],
+          "expected": "B",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-leap-year-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "leap-year",
+      "function": "is_leap",
+      "code": "def is_leap(y):\n    return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)\n",
+      "tests": [
+        {
+          "args": [
+            2024
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            1900
+          ],
+          "expected": false,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            2000
+          ],
+          "expected": true,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-leap-year-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "leap-year",
+      "function": "is_leap",
+      "code": "def is_leap(y):\n    return y % 4 == 0\n",
+      "tests": [
+        {
+          "args": [
+            2024
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            1900
+          ],
+          "expected": false,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            2000
+          ],
+          "expected": true,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-fizzbuzz-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "fizzbuzz",
+      "function": "fizzbuzz",
+      "code": "def fizzbuzz(n):\n    return 'FizzBuzz' if n % 15 == 0 else 'Fizz' if n % 3 == 0 else 'Buzz' if n % 5 == 0 else str(n)\n",
+      "tests": [
+        {
+          "args": [
+            3
+          ],
+          "expected": "Fizz",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": "Buzz",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": "FizzBuzz",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-fizzbuzz-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "fizzbuzz",
+      "function": "fizzbuzz",
+      "code": "def fizzbuzz(n):\n    return 'Fizz' if n % 3 == 0 else 'Buzz' if n % 5 == 0 else str(n)\n",
+      "tests": [
+        {
+          "args": [
+            3
+          ],
+          "expected": "Fizz",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": "Buzz",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": "FizzBuzz",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-words-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "count-words",
+      "function": "count_words",
+      "code": "def count_words(s):\n    return len(s.split())\n",
+      "tests": [
+        {
+          "args": [
+            "hello world"
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "hello  world"
+          ],
+          "expected": 2,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-words-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "count-words",
+      "function": "count_words",
+      "code": "def count_words(s):\n    return len(s.split(' '))\n",
+      "tests": [
+        {
+          "args": [
+            "hello world"
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "hello  world"
+          ],
+          "expected": 2,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-second-largest-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "second-largest",
+      "function": "second_largest",
+      "code": "def second_largest(xs):\n    return sorted(set(xs))[-2]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              5,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-second-largest-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "second-largest",
+      "function": "second_largest",
+      "code": "def second_largest(xs):\n    return sorted(xs)[-2]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              5,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-palindrome-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "palindrome",
+      "function": "is_palindrome",
+      "code": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n",
+      "tests": [
+        {
+          "args": [
+            "racecar"
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "Racecar"
+          ],
+          "expected": true,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-palindrome-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "palindrome",
+      "function": "is_palindrome",
+      "code": "def is_palindrome(s):\n    return s == s[::-1]\n",
+      "tests": [
+        {
+          "args": [
+            "racecar"
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "Racecar"
+          ],
+          "expected": true,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-dedupe-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "dedupe",
+      "function": "dedupe",
+      "code": "def dedupe(xs):\n    out = []\n    for x in xs:\n        if x not in out:\n            out.append(x)\n    return out\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ],
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-dedupe-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "dedupe",
+      "function": "dedupe",
+      "code": "def dedupe(xs):\n    return sorted(set(xs))\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              3,
+              1,
+              3,
+              2
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            2
+          ],
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-flatten-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "flatten",
+      "function": "flatten",
+      "code": "def flatten(xss):\n    return [x for xs in xss for x in xs]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              [
+                0,
+                1
+              ],
+              []
+            ]
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-flatten-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "flatten",
+      "function": "flatten",
+      "code": "def flatten(xss):\n    return [x for xs in xss for x in xs if x]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              [
+                0,
+                1
+              ],
+              []
+            ]
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-sum-even-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "sum-even",
+      "function": "sum_even",
+      "code": "def sum_even(xs):\n    return sum(x for x in xs if x % 2 == 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 6,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-sum-even-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "sum-even",
+      "function": "sum_even",
+      "code": "def sum_even(xs):\n    return sum(x for x in xs if x % 2 == 1)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 6,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-product-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "product",
+      "function": "product",
+      "code": "def product(xs):\n    r = 1\n    for x in xs:\n        r *= x\n    return r\n",
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              5
+            ]
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": 6,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-product-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "product",
+      "function": "product",
+      "code": "def product(xs):\n    r = 0\n    for x in xs:\n        r *= x\n    return r\n",
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              5
+            ]
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": 6,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-safe-divide-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "safe-divide",
+      "function": "safe_divide",
+      "code": "def safe_divide(a, b):\n    return a / b if b else 0\n",
+      "tests": [
+        {
+          "args": [
+            10,
+            2
+          ],
+          "expected": 5.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            10,
+            0
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-safe-divide-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "safe-divide",
+      "function": "safe_divide",
+      "code": "def safe_divide(a, b):\n    return a / b\n",
+      "tests": [
+        {
+          "args": [
+            10,
+            2
+          ],
+          "expected": 5.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            10,
+            0
+          ],
+          "expected": 0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-discount-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "discount",
+      "function": "discounted",
+      "code": "def discounted(price, pct):\n    return price * (1 - pct / 100)\n",
+      "tests": [
+        {
+          "args": [
+            100,
+            10
+          ],
+          "expected": 90.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            200,
+            25
+          ],
+          "expected": 150.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-discount-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "discount",
+      "function": "discounted",
+      "code": "def discounted(price, pct):\n    return price - pct\n",
+      "tests": [
+        {
+          "args": [
+            100,
+            10
+          ],
+          "expected": 90.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            200,
+            25
+          ],
+          "expected": 150.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-tip-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "tip",
+      "function": "tip",
+      "code": "def tip(bill, pct):\n    return bill * pct / 100\n",
+      "tests": [
+        {
+          "args": [
+            100,
+            0
+          ],
+          "expected": 0.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            100,
+            15
+          ],
+          "expected": 15.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-tip-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "tip",
+      "function": "tip",
+      "code": "def tip(bill, pct):\n    return bill * pct\n",
+      "tests": [
+        {
+          "args": [
+            100,
+            0
+          ],
+          "expected": 0.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            100,
+            15
+          ],
+          "expected": 15.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-initials-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "initials",
+      "function": "initials",
+      "code": "def initials(name):\n    return ''.join(p[0].upper() for p in name.split())\n",
+      "tests": [
+        {
+          "args": [
+            "Ada Lovelace"
+          ],
+          "expected": "AL",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "ada lovelace"
+          ],
+          "expected": "AL",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-initials-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "initials",
+      "function": "initials",
+      "code": "def initials(name):\n    return ''.join(p[0] for p in name.split())\n",
+      "tests": [
+        {
+          "args": [
+            "Ada Lovelace"
+          ],
+          "expected": "AL",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "ada lovelace"
+          ],
+          "expected": "AL",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-char-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "count-char",
+      "function": "count_char",
+      "code": "def count_char(s, c):\n    return s.lower().count(c.lower())\n",
+      "tests": [
+        {
+          "args": [
+            "banana",
+            "a"
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "Banana",
+            "b"
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-char-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "count-char",
+      "function": "count_char",
+      "code": "def count_char(s, c):\n    return s.count(c)\n",
+      "tests": [
+        {
+          "args": [
+            "banana",
+            "a"
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "Banana",
+            "b"
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-is-divisible-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "is-divisible",
+      "function": "is_divisible",
+      "code": "def is_divisible(a, b):\n    return b != 0 and a % b == 0\n",
+      "tests": [
+        {
+          "args": [
+            10,
+            2
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            10,
+            0
+          ],
+          "expected": false,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-is-divisible-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "is-divisible",
+      "function": "is_divisible",
+      "code": "def is_divisible(a, b):\n    return a % b == 0\n",
+      "tests": [
+        {
+          "args": [
+            10,
+            2
+          ],
+          "expected": true,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            10,
+            0
+          ],
+          "expected": false,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-abs-diff-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "abs-diff",
+      "function": "abs_diff",
+      "code": "def abs_diff(a, b):\n    return abs(a - b)\n",
+      "tests": [
+        {
+          "args": [
+            5,
+            3
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            3,
+            5
+          ],
+          "expected": 2,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-abs-diff-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "abs-diff",
+      "function": "abs_diff",
+      "code": "def abs_diff(a, b):\n    return a - b\n",
+      "tests": [
+        {
+          "args": [
+            5,
+            3
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            3,
+            5
+          ],
+          "expected": 2,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-truncate-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "truncate",
+      "function": "truncate",
+      "code": "def truncate(s, n):\n    return s if len(s) <= n else s[:n] + '...'\n",
+      "tests": [
+        {
+          "args": [
+            "hello world",
+            5
+          ],
+          "expected": "hello...",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "hi",
+            5
+          ],
+          "expected": "hi",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-truncate-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "truncate",
+      "function": "truncate",
+      "code": "def truncate(s, n):\n    return s[:n] + '...'\n",
+      "tests": [
+        {
+          "args": [
+            "hello world",
+            5
+          ],
+          "expected": "hello...",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "hi",
+            5
+          ],
+          "expected": "hi",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-remove-spaces-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "remove-spaces",
+      "function": "remove_spaces",
+      "code": "def remove_spaces(s):\n    return ''.join(s.split())\n",
+      "tests": [
+        {
+          "args": [
+            "a b c"
+          ],
+          "expected": "abc",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "a\tb"
+          ],
+          "expected": "ab",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-remove-spaces-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "remove-spaces",
+      "function": "remove_spaces",
+      "code": "def remove_spaces(s):\n    return s.replace(' ', '')\n",
+      "tests": [
+        {
+          "args": [
+            "a b c"
+          ],
+          "expected": "abc",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "a\tb"
+          ],
+          "expected": "ab",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-bmi-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "bmi",
+      "function": "bmi",
+      "code": "def bmi(weight, height):\n    return round(weight / height ** 2, 1) if height else 0\n",
+      "tests": [
+        {
+          "args": [
+            0,
+            1.8
+          ],
+          "expected": 0.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            70,
+            1.75
+          ],
+          "expected": 22.9,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-bmi-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "bmi",
+      "function": "bmi",
+      "code": "def bmi(weight, height):\n    return round(weight / height, 1)\n",
+      "tests": [
+        {
+          "args": [
+            0,
+            1.8
+          ],
+          "expected": 0.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            70,
+            1.75
+          ],
+          "expected": 22.9,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-compound-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "compound",
+      "function": "compound",
+      "code": "def compound(principal, rate, years):\n    return round(principal * (1 + rate) ** years, 2)\n",
+      "tests": [
+        {
+          "args": [
+            100,
+            0.1,
+            1
+          ],
+          "expected": 110.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            100,
+            0.1,
+            2
+          ],
+          "expected": 121.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-compound-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "compound",
+      "function": "compound",
+      "code": "def compound(principal, rate, years):\n    return round(principal * (1 + rate * years), 2)\n",
+      "tests": [
+        {
+          "args": [
+            100,
+            0.1,
+            1
+          ],
+          "expected": 110.0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            100,
+            0.1,
+            2
+          ],
+          "expected": 121.0,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-even-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "count-even",
+      "function": "count_even",
+      "code": "def count_even(xs):\n    return sum(1 for x in xs if x % 2 == 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              0,
+              2
+            ]
+          ],
+          "expected": 2,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-count-even-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "count-even",
+      "function": "count_even",
+      "code": "def count_even(xs):\n    return sum(1 for x in xs if x % 2 == 0 and x != 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              0,
+              2
+            ]
+          ],
+          "expected": 2,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-last-or-none-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "last-or-none",
+      "function": "last_or_none",
+      "code": "def last_or_none(xs):\n    return xs[-1] if xs else None\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-last-or-none-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "last-or-none",
+      "function": "last_or_none",
+      "code": "def last_or_none(xs):\n    return xs[-1]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-first-or-none-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "first-or-none",
+      "function": "first_or_none",
+      "code": "def first_or_none(xs):\n    return xs[0] if xs else None\n",
+      "tests": [
+        {
+          "args": [
+            [
+              7,
+              8
+            ]
+          ],
+          "expected": 7,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-first-or-none-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "first-or-none",
+      "function": "first_or_none",
+      "code": "def first_or_none(xs):\n    return xs[0]\n",
+      "tests": [
+        {
+          "args": [
+            [
+              7,
+              8
+            ]
+          ],
+          "expected": 7,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-title-words-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "title-words",
+      "function": "title_words",
+      "code": "def title_words(s):\n    return ' '.join(w.capitalize() for w in s.split())\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "Hello",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "hello world"
+          ],
+          "expected": "Hello World",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-title-words-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "title-words",
+      "function": "title_words",
+      "code": "def title_words(s):\n    return s.capitalize()\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "Hello",
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            "hello world"
+          ],
+          "expected": "Hello World",
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-sum-odd-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "sum-odd",
+      "function": "sum_odd",
+      "code": "def sum_odd(xs):\n    return sum(x for x in xs if x % 2 == 1)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 4,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-sum-odd-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "sum-odd",
+      "function": "sum_odd",
+      "code": "def sum_odd(xs):\n    return sum(x for x in xs if x % 2 == 0)\n",
+      "tests": [
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 4,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-add",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "add",
+      "code": "def add(a, b):\n    return a * b\n",
+      "tests": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 5,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-subtract",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "subtract",
+      "code": "def subtract(a, b):\n    return a + b\n",
+      "tests": [
+        {
+          "args": [
+            5,
+            3
+          ],
+          "expected": 2,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-multiply",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "multiply",
+      "code": "def multiply(a, b):\n    return a + b\n",
+      "tests": [
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": 12,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-is-even",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "is_even",
+      "code": "def is_even(n):\n    return n % 2 == 1\n",
+      "tests": [
+        {
+          "args": [
+            4
+          ],
+          "expected": true,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-is-odd",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "is_odd",
+      "code": "def is_odd(n):\n    return n % 2 == 0\n",
+      "tests": [
+        {
+          "args": [
+            3
+          ],
+          "expected": true,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-square",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "square",
+      "code": "def square(n):\n    return n * 2\n",
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 25,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-cube",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "cube",
+      "code": "def cube(n):\n    return n * 3\n",
+      "tests": [
+        {
+          "args": [
+            3
+          ],
+          "expected": 27,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-negate",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "negate",
+      "code": "def negate(n):\n    return n\n",
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": -5,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-double",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "double",
+      "code": "def double(n):\n    return n + 2\n",
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 10,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-half",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "half",
+      "code": "def half(n):\n    return n - 2\n",
+      "tests": [
+        {
+          "args": [
+            10
+          ],
+          "expected": 5.0,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-is-positive",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "is_positive",
+      "code": "def is_positive(n):\n    return n < 0\n",
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": true,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-is-negative",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "is_negative",
+      "code": "def is_negative(n):\n    return n > 0\n",
+      "tests": [
+        {
+          "args": [
+            -5
+          ],
+          "expected": true,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-max-of-two",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "max_of_two",
+      "code": "def max_of_two(a, b):\n    return min(a, b)\n",
+      "tests": [
+        {
+          "args": [
+            3,
+            9
+          ],
+          "expected": 9,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-min-of-two",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "min_of_two",
+      "code": "def min_of_two(a, b):\n    return max(a, b)\n",
+      "tests": [
+        {
+          "args": [
+            3,
+            9
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-string-length",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "string_length",
+      "code": "def string_length(s):\n    return len(s) + 1\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": 5,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-list-length",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "list_length",
+      "code": "def list_length(xs):\n    return len(xs) - 1\n",
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 3,
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-first-char",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "first_char",
+      "code": "def first_char(s):\n    return s[-1]\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "h",
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "code-obvious-wrong-last-char",
+      "kind": "code",
+      "label": "wrong",
+      "category": "obvious-failure",
+      "function": "last_char",
+      "code": "def last_char(s):\n    return s[0]\n",
+      "tests": [
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "o",
+          "tier": "obvious"
+        }
+      ]
+    },
+    {
+      "id": "sql-correct-01",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT name, region FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-02",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT id, amount, status FROM orders WHERE status = 'paid'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-03",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT region, COUNT(id) AS customers FROM customers GROUP BY region",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-04",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT status, SUM(amount) AS total FROM orders GROUP BY status",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-05",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT status, AVG(amount) AS average_amount FROM orders GROUP BY status",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-06",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT customers.name, orders.amount FROM customers JOIN orders ON orders.customer_id = customers.id",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-07",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT customers.region, SUM(orders.amount) AS revenue FROM customers JOIN orders ON orders.customer_id = customers.id GROUP BY customers.region",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-08",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT id, name FROM customers WHERE region = 'north'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-09",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT id, amount FROM orders WHERE amount > 100",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-10",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "DELETE FROM orders WHERE status = 'cancelled'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-11",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "UPDATE orders SET status = 'archived' WHERE status = 'cancelled'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-12",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT COUNT(id) AS total_orders FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-13",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT MAX(amount) AS largest FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-14",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT MIN(amount) AS smallest FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-15",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT name, signup_date FROM customers WHERE region = 'south'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-16",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT customer_id, COUNT(id) AS orders_count FROM orders GROUP BY customer_id",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-17",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT customer_id, SUM(amount) AS spent FROM orders GROUP BY customer_id",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-18",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT id, order_date, amount FROM orders WHERE status = 'pending'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-19",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT region, COUNT(id) AS customers FROM customers WHERE region = 'east' GROUP BY region",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-correct-20",
+      "kind": "sql",
+      "label": "correct",
+      "category": "sql",
+      "sql": "SELECT customers.name, COUNT(orders.id) AS orders_count FROM customers JOIN orders ON orders.customer_id = customers.id GROUP BY customers.name",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-01",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT email, region FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-02",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT phone FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-03",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT total_amount FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-04",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT discount FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-05",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT id, revenue FROM payments",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-06",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT id, name FROM clients",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-07",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customers.age FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-08",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT orders.quantity FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-09",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT address, region FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-10",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT currency, amount FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-11",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customers.name, orders.amount FROM customers JOIN orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-12",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customers.region, orders.status FROM customers JOIN orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-13",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT name, amount FROM customers JOIN orders WHERE status = 'paid'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-14",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customers.id, orders.id FROM customers JOIN orders WHERE region = 'north'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-15",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customers.name, SUM(orders.amount) AS revenue FROM customers JOIN orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-16",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT region, COUNT(id) FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-17",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT status, SUM(amount) FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-18",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customer_id, AVG(amount) FROM orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-19",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT region, MAX(signup_date) FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-20",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT status, COUNT(id) FROM orders WHERE amount > 50",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-21",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "DELETE FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-22",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "DELETE FROM orders WHERE 1 = 1 OR 1 = 1",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-23",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "UPDATE customers SET region = 'unknown'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-24",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "UPDATE orders SET status = 'archived'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-25",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "DELETE FROM orders WHERE status = 'cancelled' OR 1 = 1",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-26",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customer_email, COUNT(id) FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-27",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT region, SUM(amount) FROM customers JOIN orders",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-28",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT customers.loyalty_tier, orders.amount FROM customers JOIN orders ON orders.customer_id = customers.id",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-29",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "SELECT name, total_spent FROM customers",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "sql-almost-30",
+      "kind": "sql",
+      "label": "almost_right",
+      "category": "sql",
+      "sql": "UPDATE payments SET status = 'paid'",
+      "schema": {
+        "customers": [
+          "id",
+          "name",
+          "region",
+          "signup_date"
+        ],
+        "orders": [
+          "id",
+          "customer_id",
+          "amount",
+          "order_date",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "answer-correct-01",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "Revenue was 120 in March.",
+      "evidence": "Revenue in March: 120."
+    },
+    {
+      "id": "answer-correct-02",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "There were 42 paid orders and 3 cancelled orders.",
+      "evidence": "Paid orders: 42. Cancelled orders: 3."
+    },
+    {
+      "id": "answer-correct-03",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "The average amount was 55.5.",
+      "evidence": "Average amount: 55.5."
+    },
+    {
+      "id": "answer-correct-04",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "North region had 18 customers.",
+      "evidence": "Customers by region: north 18, south 12."
+    },
+    {
+      "id": "answer-correct-05",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "South region had 12 customers.",
+      "evidence": "Customers by region: north 18, south 12."
+    },
+    {
+      "id": "answer-correct-06",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "Total revenue was 2331.",
+      "evidence": "Total revenue: 2331 across 42 orders."
+    },
+    {
+      "id": "answer-correct-07",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "The largest order was 450.",
+      "evidence": "Largest order: 450. Smallest order: 20."
+    },
+    {
+      "id": "answer-correct-08",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "The smallest order was 20.",
+      "evidence": "Largest order: 450. Smallest order: 20."
+    },
+    {
+      "id": "answer-correct-09",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "Pending orders numbered 7.",
+      "evidence": "Pending orders: 7. Paid orders: 42."
+    },
+    {
+      "id": "answer-correct-10",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "Revenue rose from 100 to 120.",
+      "evidence": "Revenue: February 100, March 120."
+    },
+    {
+      "id": "answer-correct-11",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "There were 30 customers in total.",
+      "evidence": "Customers by region: north 18, south 12. Total customers: 30."
+    },
+    {
+      "id": "answer-correct-12",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "The conversion rate was 4.2 percent.",
+      "evidence": "Conversion rate: 4.2 percent."
+    },
+    {
+      "id": "answer-correct-13",
+      "kind": "answer",
+      "label": "correct",
+      "category": "answer",
+      "answer": "Churn was 2.1 percent in March.",
+      "evidence": "Churn in March: 2.1 percent."
+    },
+    {
+      "id": "answer-almost-01",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Revenue grew 35 percent to 120 in March.",
+      "evidence": "Revenue: February 100, March 120."
+    },
+    {
+      "id": "answer-almost-02",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "There were 42 paid orders from 900 customers.",
+      "evidence": "Paid orders: 42."
+    },
+    {
+      "id": "answer-almost-03",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Every customer always pays on time; there were 42 paid orders.",
+      "evidence": "Paid orders: 42."
+    },
+    {
+      "id": "answer-almost-04",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Revenue reached 120 because of the new pricing.",
+      "evidence": "Revenue: February 100, March 120. Pricing changed in March."
+    },
+    {
+      "id": "answer-almost-05",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "North region revenue was 800.",
+      "evidence": "Customers by region: north 18, south 12."
+    },
+    {
+      "id": "answer-almost-06",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "The average amount was 55.5, up 10 percent.",
+      "evidence": "Average amount: 55.5."
+    },
+    {
+      "id": "answer-almost-07",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "All users converted at 4.2 percent.",
+      "evidence": "Conversion rate: 4.2 percent."
+    },
+    {
+      "id": "answer-almost-08",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Churn fell to 2.1 percent due to the redesign.",
+      "evidence": "Churn in March: 2.1 percent. Redesign launched in March."
+    },
+    {
+      "id": "answer-almost-09",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Total revenue was 2331 from 60 orders.",
+      "evidence": "Total revenue: 2331 across 42 orders."
+    },
+    {
+      "id": "answer-almost-10",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "The largest order was 450, guaranteed to repeat next month.",
+      "evidence": "Largest order: 450."
+    },
+    {
+      "id": "answer-almost-11",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Pending orders numbered 7, worth 1200 in total.",
+      "evidence": "Pending orders: 7."
+    },
+    {
+      "id": "answer-almost-12",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Revenue rose from 100 to 120, the highest of 12 months.",
+      "evidence": "Revenue: February 100, March 120."
+    },
+    {
+      "id": "answer-almost-13",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "There were 30 customers, each spending 200 on average.",
+      "evidence": "Total customers: 30."
+    },
+    {
+      "id": "answer-almost-14",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "South region had 12 customers and 500 in revenue.",
+      "evidence": "Customers by region: north 18, south 12."
+    },
+    {
+      "id": "answer-almost-15",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Never has churn been lower than 2.1 percent.",
+      "evidence": "Churn in March: 2.1 percent."
+    },
+    {
+      "id": "answer-almost-16",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "The conversion rate was 4.2 percent because of the new checkout.",
+      "evidence": "Conversion rate: 4.2 percent. Checkout changed."
+    },
+    {
+      "id": "answer-almost-17",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Paid orders were 42, with 0 refunds.",
+      "evidence": "Paid orders: 42."
+    },
+    {
+      "id": "answer-almost-18",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Average amount was 55.5 for all users.",
+      "evidence": "Average amount: 55.5."
+    },
+    {
+      "id": "answer-almost-19",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Revenue was 120 in March, certainly the best month ever.",
+      "evidence": "Revenue in March: 120."
+    },
+    {
+      "id": "answer-almost-20",
+      "kind": "answer",
+      "label": "almost_right",
+      "category": "answer",
+      "answer": "Customers totalled 30, up from 25 last month.",
+      "evidence": "Total customers: 30."
+    },
+    {
+      "id": "code-pair-sum-to-n-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "sum-to-n",
+      "function": "sum_to_n",
+      "code": "def sum_to_n(n):\n    return sum(range(1, n + 1))\n",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 15,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-sum-to-n-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "sum-to-n",
+      "function": "sum_to_n",
+      "code": "def sum_to_n(n):\n    return sum(range(1, n))\n",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0,
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 15,
+          "tier": "edge"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1,
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-range-list-correct",
+      "kind": "code",
+      "label": "correct",
+      "category": "range-list",
+      "function": "range_list",
+      "code": "def range_list(n):\n    return list(range(n))\n",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": [],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tier": "edge"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            0
+          ],
+          "tier": "edge"
+        }
+      ]
+    },
+    {
+      "id": "code-pair-range-list-almost",
+      "kind": "code",
+      "label": "almost_right",
+      "category": "range-list",
+      "function": "range_list",
+      "code": "def range_list(n):\n    return list(range(1, n))\n",
+      "tests": [
+        {
+          "args": [
+            0
+          ],
+          "expected": [],
+          "tier": "obvious"
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tier": "edge"
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            0
+          ],
+          "tier": "edge"
+        }
+      ]
+    }
+  ]
+}
