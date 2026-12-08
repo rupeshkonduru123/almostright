@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use AlmostRight or AlmostBench in your research, please cite it as below."
+title: "AlmostRight: Verification for Almost-Right AI Output"
+abstract: >-
+  AlmostRight is a verification framework for AI-generated code, SQL, and
+  analytics answers. It treats "almost right" output as a first-class
+  category, measures it with the Almost-Right Rate and Debugging Tax
+  metrics, and evaluates detection on AlmostBench, a 200-scenario labelled
+  benchmark with paired correct/almost-right cases.
+authors:
+  - name: "Rupesh"
+version: "0.2.0"
+date-released: "2026-12-08"
+license: MIT
+repository-code: "https://github.com/rupeshkonduru123/almostright"
+keywords:
+  - ai-generated-code
+  - verification
+  - benchmark
+  - llm-evaluation
+  - analytics
