@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "almostright"
+version = "0.2.0"
+description = "Verification framework for AI-generated code and analytics answers: catch the 'almost right, but not quite' outputs before a human pays the debugging tax."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Rupesh" }]
+dependencies = []
+
+[project.scripts]
+almostright = "almostright.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["almostright*"]
